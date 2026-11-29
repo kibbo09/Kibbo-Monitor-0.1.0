@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Product>Kibbo Monitor</Product>
+    <AssemblyTitle>Kibbo Monitor</AssemblyTitle>
+    <Description>Desktop hardware monitoring and diagnostics</Description>
+    <!-- This WPF app uses Win32 interop and does not use Windows SDK projections. -->
+    <IncludeWindowsSDKRefFrameworkReferences>false</IncludeWindowsSDKRefFrameworkReferences>
+    <MvvmToolkitEnableWindowsSdkPackageVersionValidation>false</MvvmToolkitEnableWindowsSdkPackageVersionValidation>
+    <CsWinRTAotOptimizerEnabled>false</CsWinRTAotOptimizerEnabled>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../assets/kibbo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="../../assets/kibbo.ico" Link="Resources/kibbo.ico" />
+    <ProjectReference Include="../KibboMonitor.Diagnostics/KibboMonitor.Diagnostics.csproj" />
+    <ProjectReference Include="../KibboMonitor.Hardware/KibboMonitor.Hardware.csproj" />
+    <ProjectReference Include="../KibboMonitor.Infrastructure/KibboMonitor.Infrastructure.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0"
+                      GeneratePathProperty="true" ExcludeAssets="compile;runtime"/>
+    <!-- Use the Toolkit's managed implementation for WPF and retain its source generators. -->
+    <Reference Include="CommunityToolkit.Mvvm"
+               HintPath="$(PkgCommunityToolkit_Mvvm)/lib/net8.0/CommunityToolkit.Mvvm.dll" Private="true"/>
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.2.0" />
+  </ItemGroup>
+</Project>

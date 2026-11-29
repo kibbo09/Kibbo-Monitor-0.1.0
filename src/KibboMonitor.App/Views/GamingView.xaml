@@ -1,0 +1,94 @@
+<UserControl x:Class="KibboMonitor.App.Views.GamingView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+   <BooleanToVisibilityConverter x:Key="Visible"/>
+   <Style x:Key="Card" TargetType="Border">
+     <Setter Property="Background" Value="{DynamicResource Panel}"/>
+     <Setter Property="BorderBrush" Value="{DynamicResource Border}"/>
+     <Setter Property="BorderThickness" Value="1"/>
+     <Setter Property="CornerRadius" Value="11"/>
+     <Setter Property="Padding" Value="17"/>
+     <Setter Property="Margin" Value="0,0,10,12"/>
+   </Style>
+   <Style x:Key="Option" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+     <Setter Property="Foreground" Value="{DynamicResource Foreground}"/>
+     <Setter Property="Margin" Value="0,8,0,9"/>
+   </Style>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel>
+     <Border Style="{StaticResource Card}">
+       <StackPanel>
+         <TextBlock Text="{Binding SteamStatus}" Foreground="{DynamicResource Accent}" Margin="0,0,0,6" FontWeight="SemiBold"/>
+         <TextBlock Text="{Binding DetectionStatus}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+         <TextBlock Text="{Binding Labels.Target}" Foreground="{DynamicResource Muted}" Margin="0,12,0,5"/>
+         <ComboBox ItemsSource="{Binding Candidates}" SelectedItem="{Binding SelectedGame}" DisplayMemberPath="Label"
+           AutomationProperties.AutomationId="GamingTarget" AutomationProperties.Name="{Binding Labels.Target}"
+           MaxWidth="440" HorizontalAlignment="Stretch"/>
+         <CheckBox Content="{Binding Labels.AutoTrack}" IsChecked="{Binding AutoTrack}" Style="{StaticResource Option}"/>
+         <WrapPanel>
+           <Button Content="{Binding Labels.Start}" Command="{Binding StartSessionCommand}" Margin="0,0,8,0"/>
+           <Button Content="{Binding Labels.End}" Command="{Binding EndSessionCommand}"/>
+         </WrapPanel>
+         <Border Background="{DynamicResource Border}" Height="1" Margin="0,14,0,5"/>
+         <CheckBox Content="{Binding Labels.EnableCapture}" IsChecked="{Binding UsePresentMon}"
+           IsEnabled="{Binding CanConfigureCapture}" Style="{StaticResource Option}"/>
+         <Button Content="{Binding Labels.SelectPresentMon}" Command="{Binding SelectPresentMonCommand}"
+           HorizontalAlignment="Left" Margin="0,0,0,7"/>
+         <TextBlock Text="{Binding CaptureExecutableLabel}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,4"/>
+         <TextBlock Text="{Binding CaptureStatus}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       </StackPanel>
+     </Border>
+
+     <Border Style="{StaticResource Card}">
+       <StackPanel>
+         <UniformGrid Columns="2" Margin="0,0,0,15">
+           <StackPanel>
+             <TextBlock Text="{Binding Labels.Fps}" Foreground="{DynamicResource Muted}"/>
+             <TextBlock Text="{Binding CurrentFpsLabel}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="25"/>
+           </StackPanel>
+           <StackPanel>
+             <TextBlock Text="{Binding Labels.Frametime}" Foreground="{DynamicResource Muted}"/>
+             <TextBlock Text="{Binding CurrentFrametimeLabel}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="25"/>
+           </StackPanel>
+         </UniformGrid>
+         <TextBlock Text="{Binding MetricHeading}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+         <TextBlock Text="{Binding FrameSummary}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+         <TextBlock Text="{Binding Labels.SourceNote}" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+         <Button Visibility="{Binding CanShowLiveSession,Converter={StaticResource Visible}}" Content="{Binding Labels.ShowLive}"
+                 Command="{Binding ShowLiveSessionCommand}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+         <UniformGrid Columns="3" Margin="0,0,0,5">
+           <TextBlock/>
+           <TextBlock Text="{Binding Labels.Average}" Foreground="{DynamicResource Muted}"/>
+           <TextBlock Text="{Binding Labels.Maximum}" Foreground="{DynamicResource Muted}"/>
+         </UniformGrid>
+         <ItemsControl ItemsSource="{Binding Metrics}">
+           <ItemsControl.ItemTemplate>
+             <DataTemplate>
+               <UniformGrid Columns="3" Margin="0,3">
+                 <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="0,0,6,0"/>
+                 <TextBlock Text="{Binding Average}" FontWeight="SemiBold"/>
+                 <TextBlock Text="{Binding Maximum}"/>
+               </UniformGrid>
+             </DataTemplate>
+           </ItemsControl.ItemTemplate>
+         </ItemsControl>
+       </StackPanel>
+     </Border>
+
+     <Border Style="{StaticResource Card}">
+       <StackPanel>
+         <TextBlock Text="{Binding Labels.RecentSessions}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+         <ComboBox ItemsSource="{Binding Sessions}" SelectedItem="{Binding SelectedSession}" DisplayMemberPath="Label"
+           AutomationProperties.AutomationId="GamingSessionHistory" AutomationProperties.Name="{Binding Labels.RecentSessions}"
+           MaxWidth="500" HorizontalAlignment="Stretch"/>
+         <Button Content="{Binding Labels.Export}" Command="{Binding ExportSessionCommand}"
+                 Margin="0,8,0,0" HorizontalAlignment="Left"/>
+         <TextBlock Text="{Binding ActionStatus}" TextWrapping="Wrap" Margin="0,7,0,0"
+                    Foreground="{DynamicResource Accent}" AutomationProperties.LiveSetting="Polite"/>
+       </StackPanel>
+     </Border>
+   </StackPanel>
+ </ScrollViewer>
+</UserControl>
